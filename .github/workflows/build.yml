@@ -65,6 +65,10 @@ jobs:
           curl -L -o "cc-switch-${PKGVER}.tar.gz" \
             "https://github.com/farion1231/cc-switch/archive/refs/tags/v${PKGVER}.tar.gz"
 
+      - name: Verify source checksum
+        run: |
+          echo "8ae7c878c7de955ff9bd1f13dc22ff9b680267b889ec9b285f62aae03142ab40  cc-switch-${PKGVER}.tar.gz" | sha256sum --check
+
       - name: Extract source
         run: |
           tar xzf "cc-switch-${PKGVER}.tar.gz"
